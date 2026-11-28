@@ -78,6 +78,8 @@ ln -s "$PWD/skills/paper-tutor"  ~/.codex/skills/paper-tutor
 
 `skills/*/agents/openai.yaml` provides display names and default prompts for Codex; other hosts can ignore it.
 
+> **Manual install on Windows**: copy `skills\paper-reader` and `skills\paper-tutor` into `%USERPROFILE%\.claude\skills\` or `%USERPROFILE%\.codex\skills\` (or create directory junctions with PowerShell `New-Item -ItemType Junction`).
+
 ### Dependencies
 
 `paper-reader`:
@@ -187,12 +189,12 @@ Direct state-script use:
 
 ```bash
 python3 skills/paper-tutor/scripts/reading_session.py init \
-  --output-dir papers/FinTSB_2502.18834v3/精读 \
+  --output-dir papers/FinTSB_2502.18834v3/06_精读 \
   --paper papers/FinTSB_2502.18834v3/01_原文/FinTSB.pdf --slug FinTSB --title "Paper title" --goal understand
 
 python3 skills/paper-tutor/scripts/reading_session.py resume --paper papers/FinTSB_2502.18834v3/01_原文/FinTSB.pdf
-python3 skills/paper-tutor/scripts/reading_session.py status --session papers/FinTSB_2502.18834v3/精读/精读会话.json
-python3 skills/paper-tutor/scripts/reading_session.py export --session papers/FinTSB_2502.18834v3/精读/精读会话.json
+python3 skills/paper-tutor/scripts/reading_session.py status --session papers/FinTSB_2502.18834v3/06_精读/精读会话.json
+python3 skills/paper-tutor/scripts/reading_session.py export --session papers/FinTSB_2502.18834v3/06_精读/精读会话.json
 ```
 
 `resume` is read-only and prints a briefing for the new sitting: the current station, the pieces already explained, unanswered questions, reviews that are due, and any profile question not asked yet. `--paper` looks for the session in `06_精读/` or `精读/` next to the paper. A session that was interrupted and never exported still brings back due questions, dated from the last answer plus 1 / 3 / 7 days.

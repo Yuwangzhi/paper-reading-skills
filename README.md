@@ -78,6 +78,8 @@ ln -s "$PWD/skills/paper-tutor"  ~/.codex/skills/paper-tutor
 
 `skills/*/agents/openai.yaml` 提供 Codex 用的显示名和默认提示词；其他宿主可忽略该文件。
 
+> **Windows 手动安装**：可将 `skills\paper-reader` 和 `skills\paper-tutor` 直接复制到 `%USERPROFILE%\.claude\skills\` 或 `%USERPROFILE%\.codex\skills\`（或使用 PowerShell `New-Item -ItemType Junction` 创建目录联接）。
+
 ### 依赖
 
 `paper-reader`：
@@ -187,12 +189,12 @@ python3 skills/paper-reader/scripts/build_bundle.py --check 阅读文献/FinTSB_
 
 ```bash
 python3 skills/paper-tutor/scripts/reading_session.py init \
-  --output-dir 阅读文献/FinTSB_2502.18834v3/精读 \
+  --output-dir 阅读文献/FinTSB_2502.18834v3/06_精读 \
   --paper 阅读文献/FinTSB_2502.18834v3/01_原文/FinTSB.pdf --slug FinTSB --title "论文标题" --goal 能讲清楚
 
 python3 skills/paper-tutor/scripts/reading_session.py resume --paper 阅读文献/FinTSB_2502.18834v3/01_原文/FinTSB.pdf
-python3 skills/paper-tutor/scripts/reading_session.py status --session 阅读文献/FinTSB_2502.18834v3/精读/精读会话.json
-python3 skills/paper-tutor/scripts/reading_session.py export --session 阅读文献/FinTSB_2502.18834v3/精读/精读会话.json
+python3 skills/paper-tutor/scripts/reading_session.py status --session 阅读文献/FinTSB_2502.18834v3/06_精读/精读会话.json
+python3 skills/paper-tutor/scripts/reading_session.py export --session 阅读文献/FinTSB_2502.18834v3/06_精读/精读会话.json
 ```
 
 `resume` 只读，输出续读简报：读到哪一站、讲过哪些小块、哪些题没答完、哪些题到期该回顾，以及还没问到的校准项；`--paper` 会在论文旁的 `06_精读/` 或 `精读/` 找会话。从未导出就中断的会话，隔几天再读也会按上次作答时间加 1 / 3 / 7 天带回到期的题。
